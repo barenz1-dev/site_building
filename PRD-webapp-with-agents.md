@@ -41,17 +41,17 @@
 
 This is the core content spine of the page. Each step should get its own moment on the page (see Section 6 for interaction pattern), with a short title and an expanded explanation. This copy is finalized — preserve wording closely when building it into markup; light copyediting for length/flow is fine, but don't change the meaning, order, or the tools/artifacts it names.
 
-**1. Come up with an idea**
+**1. Brainstorming Ideas**
 Think about something that might be of interest or helpful for yourself or others. When going through this process for the first time, you may want to start with something small. Some ideas may include:
 - A to-do list tailored just for your needs and vibe
 - A personal website to document your work
 - An online planner or calendar
 
-**2. Tools needed**
-Does this project need a database? What could a good tech stack be? Now is a good time to utilize an agent for suggestions!
-
-**3. Agents**
+**2. Agents**
 Now you should decide what assistant you might want to use for building your project. We are modeling this tutorial with Claude's $20/month subscription, but this process can be followed similarly with other agents as well. Do some research and see what's a good fit for your needs.
+
+**3. System Design**
+Does this project need a database? What could a good tech stack be? Now is a good time to utilize an agent for suggestions!
 
 **4. Building a Prototype**
 When building a web application, it is important to first visualize all (or even just the main) screens that users will interact with. Now is a good time to ask questions such as: How many screens might I need? Who are my target users? What are some alternative designs? This can be done on paper, Google Drawings, or wherever you prefer to physically lay out your ideas.
@@ -63,11 +63,15 @@ Tips for creating a prompt:
 - Provide good examples for edge cases and how they will be used.
 - Use XML tags to decipher differences between context, tasks, instructions, examples, and data.
 
+*Reference image (`assets/step_5.png`), shown beside the text:* an example prompt written with XML tags — `<context>`, `<instructions>`, `<task>`.
+
 **6. UI Design & Creating a PRD**
 Now that you've written up a decent prompt, go to the claude.ai site. In the bottom left-hand corner of the screen there's a Design button — this is where your prompt will go. You can experiment with any tools provided until you get a look you like. Then, in the upper right-hand corner, download the standalone HTML file.
 Now navigate to "Projects" on the Claude site and create a new project. You then need to prompt Claude to generate a PRD.md — to eventually use to create a CLAUDE.md for this project — also providing the standalone HTML file. The PRD is a Product Requirements Document that'll help outline the overall project for Claude. Be sure to download it as a markdown file.
 
-**7. Building foundational documents**
+*Reference images (`assets/step_6.1.png`, `assets/step_6.2.png`), shown beside the text:* the Claude Projects home screen for the project, and Claude generating a PRD.md from the prompt and uploaded HTML design.
+
+**7. Context Prompting and Skills**
 Once you have a design, it will be crucial to have markdown files that contain information about your project:
 - `CLAUDE.md` stores information about the project's status, intended architecture, theming, explanations of different functions, and other constraints.
 - `activity.md` stores all of the steps your agent has taken editing the codebase.
@@ -78,7 +82,9 @@ Once you have a design, it will be crucial to have markdown files that contain i
 *Creating the documents:* First, make sure your codebase has an integrated agent and has your PRD document and your HTML design. Create `CLAUDE.md` by using `/init` in the Claude Code popup. Once `CLAUDE.md` is created, you can prompt Claude to create a `tasks.md` with all the tasks required to make the app fully functioning. With this done, you can begin prompting to plan out the next task from `tasks.md`, making sure to review it before it implements.
 An example prompt: *"Please read CLAUDE.md, PRD.md, and tasks.md to understand the project. Then, plan out implementation for the next available task and wait for my review."*
 
-**8. Iteration and Modifying**
+*Reference image (`assets/step_7.png`), shown beside the text:* VS Code showing the project's `CLAUDE.md`, `PRD`, and `tasks.md` files, with Claude Code's `/init` running in the integrated terminal.
+
+**8. Iteration and Feedback**
 As you continue to plan out the next task and implement, constantly push changes and test the functionality of new code before moving on. It's important to see the design and make changes earlier rather than later. Ideation is not a one-time process, and modifying the code between tasks is helpful for creating an app that fits your specific use case.
 Further into app development, you will need to set API keys and environment variables in your web service and database. Claude will likely give you instructions for doing this in `plan.md`'s verification section. If not, ask where to look for the different keys or variables, and where to set them.
 
@@ -92,7 +98,7 @@ Finalized supporting copy that frames the 8 steps (hero, background/purpose, clo
 **Background and Purpose**, upper-right of the header, alongside the title (superseded the original one-sentence "process not code" intro line, which sat under the H1 and has been removed):
 > Background and Purpose: For an undergraduate research project, we worked with the St. Olaf Biology Department to build them a file management web application for their research containing features such as graphs, raw data, image processing, groups, and more. The majority of our research was spent learning how to ethically and properly work with agents, which took extensive time to piece together information until we discovered the best process. This site is our way to help others learn and try this out themselves.
 
-**Closing line** (pairs with Step 8, "Iteration and Modifying"):
+**Closing line** (pairs with Step 8, "Iteration and Feedback"):
 > There's no final step, really — just the next round of feedback. Keep planning, keep reviewing, and keep shipping small changes.
 
 ---
