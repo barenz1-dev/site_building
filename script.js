@@ -30,3 +30,21 @@ dialog.addEventListener('click', (event) => {
 dialog.addEventListener('close', () => {
   triggerButton?.focus();
 });
+
+// Native <dialog> blocks focus from escaping to the inert page, but it doesn't
+// loop Tab back onto the dialog's own focusable elements — without this, Tab
+// lands on <body> instead of wrapping, silently dropping the visible focus ring.
+dialog.addEventListener('keydown', (event) => {
+  if (event.key !== 'Tab') return;
+  const focusable = dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+  if (focusable.length === 0) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});

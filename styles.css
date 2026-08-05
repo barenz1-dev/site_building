@@ -132,7 +132,7 @@ main {
   flex: none;
   border-radius: 50%;
   background: var(--color-surface);
-  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 75%, transparent);
   color: var(--color-accent);
   font-family: var(--font-heading);
   font-size: 1.4rem;
@@ -206,7 +206,7 @@ main {
 .step-dialog-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.9em;
-  background: var(--color-accent-soft);
+  background: var(--color-bg);
   color: var(--color-accent);
   padding: 0.1em 0.35em;
   border-radius: var(--radius-sm);

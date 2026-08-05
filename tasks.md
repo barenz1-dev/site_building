@@ -46,10 +46,10 @@ Derived from `PRD-webapp-with-agents.md`. Work top to bottom, one task at a time
 
 ## 6. Accessibility pass
 
-- [ ] Verify color contrast for text, accent, and interactive states meets WCAG AA.
-- [ ] Add ARIA roles/attributes as needed (`role="dialog"`, `aria-modal`, `aria-labelledby` on the modal; `aria-current` or similar for active step if applicable).
-- [ ] Confirm all interactive elements have visible focus states (`:focus-visible`) and accessible names.
-- [ ] Test full keyboard-only walkthrough of all 8 steps.
+- [x] Verify color contrast for text, accent, and interactive states meets WCAG AA. Computed exact ratios for every color pairing on the page; found and fixed 2 failures (inline `<code>` text 3.72→5.45:1, node border 2.04→3.28:1).
+- [x] Add ARIA roles/attributes as needed. Native `<dialog>` + `showModal()` implicitly provides `role="dialog"`/`aria-modal="true"` (verified via `:modal` pseudo-class match); `aria-labelledby` set in Task 3. `aria-current` N/A — no persistent "active step" state outside the transient modal.
+- [x] Confirm all interactive elements have visible focus states (`:focus-visible`) and accessible names. Verified via screenshot + accessible-name checks. Also found and fixed a real bug: native `<dialog>` doesn't loop Tab back onto its own focusable elements when there's only one (focus was escaping to `<body>`) — added a focus-trap-wrap keydown handler in `script.js`.
+- [x] Test full keyboard-only walkthrough of all 8 steps. Verified via headless-browser: Tab order 1→8, Enter and Space both activate nodes, Tab trapped inside open dialog, Escape closes + restores focus to the exact trigger button.
 
 ## 7. Responsive layout
 
