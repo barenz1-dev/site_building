@@ -75,21 +75,57 @@ button {
 
 /* — header — */
 header {
-  max-width: 40rem;
+  max-width: 64rem;
   margin: 0 auto;
   padding: var(--space-8) var(--space-5) var(--space-7);
-  text-align: center;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8);
+  text-align: left;
 }
 
-header h1 {
+.hero-title {
+  flex: 1 1 20rem;
+}
+
+.hero-title h1 {
   font-size: clamp(2rem, 4vw + 1rem, 3rem);
-  margin-bottom: var(--space-3);
+  margin: 0;
 }
 
-header p {
+.hero-context {
+  flex: 1 1 18rem;
+  max-width: 26rem;
+}
+
+.hero-context h2 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-2);
+}
+
+.hero-context p {
   color: var(--color-text-muted);
-  font-size: 1.05rem;
+  font-size: 0.9rem;
   margin: 0;
+}
+
+@media (max-width: 900px) {
+  header {
+    flex-direction: column;
+    gap: var(--space-6);
+    text-align: left;
+  }
+
+  .hero-title,
+  .hero-context {
+    flex: none;
+    max-width: none;
+  }
 }
 
 /* — step map — */
