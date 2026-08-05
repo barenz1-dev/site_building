@@ -31,11 +31,11 @@ Derived from `PRD-webapp-with-agents.md`. Work top to bottom, one task at a time
 
 ## 4. Visual design system (CSS)
 
-- [ ] Define design tokens: color palette (background, surface, text, one accent), one heading font + one body font, spacing scale, radius/shadow values.
-- [ ] Style global elements: typography scale (h1–h4, body, small/meta text), links, buttons.
-- [ ] Style the step nodes/sections per chosen layout (Task 0): node circles + connecting path for map layout, or section rhythm/dividers for scroll layout.
-- [ ] Style the modal/dialog (if map layout): backdrop, panel, title, body text, close action.
-- [ ] Pass a self-check against "distinct and intentional, not default Bootstrap look" (PRD Section 6) — defined palette, no default browser form/button chrome left unstyled.
+- [x] Define design tokens: color palette (background, surface, text, one accent), one heading font + one body font, spacing scale, radius/shadow values. Dark indigo/blurple theme; Inter (headings) + system-ui (body).
+- [x] Style global elements: typography scale (h1–h4, body, small/meta text), links, buttons.
+- [x] Style the step nodes/sections per chosen layout (Task 0): node circles + connecting path for map layout. CSS Grid (4×2) with dashed connector lines between nodes — see PRD note in plan history for why this replaces the reference prototype's JS-computed curved path.
+- [x] Style the modal/dialog (if map layout): backdrop, panel, title, body text, close action.
+- [x] Pass a self-check against "distinct and intentional, not default Bootstrap look" (PRD Section 6) — defined palette, no default browser form/button chrome left unstyled. Verified visually via headless-browser screenshot; no console errors.
 
 ## 5. Interaction (JavaScript)
 
