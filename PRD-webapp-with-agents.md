@@ -82,6 +82,19 @@ An example prompt: *"Please read CLAUDE.md, PRD.md, and tasks.md to understand t
 As you continue to plan out the next task and implement, constantly push changes and test the functionality of new code before moving on. It's important to see the design and make changes earlier rather than later. Ideation is not a one-time process, and modifying the code between tasks is helpful for creating an app that fits your specific use case.
 Further into app development, you will need to set API keys and environment variables in your web service and database. Claude will likely give you instructions for doing this in `plan.md`'s verification section. If not, ask where to look for the different keys or variables, and where to set them.
 
+### Page Chrome Copy
+
+Finalized supporting copy that frames the 8 steps (hero, intro, closing line). No outbound CTA link — this page is educational-only (see Section 9).
+
+**Page title / hero line (H1):**
+> How to Build a Webapp With Agents
+
+**One-sentence intro:**
+> This is a walkthrough of the *process* — not the code — for turning an idea into a real website with an AI agent doing the building alongside you.
+
+**Closing line** (pairs with Step 8, "Iteration and Modifying"):
+> There's no final step, really — just the next round of feedback. Keep planning, keep reviewing, and keep shipping small changes.
+
 ---
 
 ## 6. Interaction & Layout Requirements
