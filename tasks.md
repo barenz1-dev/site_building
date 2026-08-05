@@ -72,6 +72,6 @@ Derived from `PRD-webapp-with-agents.md`. Work top to bottom, one task at a time
 
 ## 10. Deploy
 
-- [ ] Choose static host (GitHub Pages, Netlify, or Vercel static per PRD Section 7).
-- [ ] Deploy and smoke-test the live URL on both desktop and mobile.
-- [ ] Add the live link to the repo (e.g., in a README) if useful for sharing.
+- [x] Choose static host (GitHub Pages, Netlify, or Vercel static per PRD Section 7). GitHub Pages — a remote already exists on this repo. Added `.github/workflows/deploy.yml` (official Pages Actions workflow, stages only `index.html`/`styles.css`/`script.js`/`assets/` into `dist/`, verified locally that this produces exactly the files `index.html` references).
+- [ ] Deploy and smoke-test the live URL on both desktop and mobile. **Blocked on you:** no `gh`/Netlify/Vercel CLI or credentials exist in this environment, so I can't flip GitHub Pages on myself. One-time step needed: repo **Settings → Pages → Source: GitHub Actions**. Once that's done and this branch reaches `main`, the workflow deploys automatically — tell me and I'll smoke-test the live URL on desktop and mobile.
+- [x] Add the live link to the repo. Added `README.md` with the project description, 8-step list, and the expected Pages URL (flagged as pending the step above, not asserted as already live).
