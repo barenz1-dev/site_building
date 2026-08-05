@@ -59,9 +59,9 @@ Derived from `PRD-webapp-with-agents.md`. Work top to bottom, one task at a time
 
 ## 8. Performance & polish
 
-- [ ] Confirm no external framework/build dependency crept in; page opens as static files with no bundler.
-- [ ] Keep JS dependency-free and lightweight; check total page weight is reasonable for a single static page (self-hosted fonts/icons optimized if used).
-- [ ] Add a favicon and (optional) social preview meta tags (`og:title`, `og:description`) if the page will be shared as a link.
+- [x] Confirm no external framework/build dependency crept in; page opens as static files with no bundler. Grepped for React/Vue/Svelte/Webpack/Vite/Parcel/`import`/`require`, checked for `package.json`/lockfiles — none found.
+- [x] Keep JS dependency-free and lightweight; check total page weight is reasonable for a single static page. HTML+CSS+JS = ~17KB uncompressed. Found and fixed a real waste: the Google Fonts request loaded weights 600+700 but only 600 is ever used anywhere in `styles.css` (removed the dead `font-weight: 500` on `.step-node-title`, which was silently rendering at 600 via font-matching fallback, and the unused 700 request) — cut total page weight from 65KB to 41KB.
+- [x] Add a favicon and social preview meta tags. New `assets/favicon.svg` (matches the step-node visual motif) + `og:title`/`og:description`/`og:type`/`twitter:card` meta tags reusing the finalized PRD chrome copy. Verified via headless browser: favicon loads (200), all meta tags present with correct content.
 
 ## 9. QA
 

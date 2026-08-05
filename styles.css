@@ -182,7 +182,6 @@ main {
 
 .step-node-title {
   font-size: 0.95rem;
-  font-weight: 500;
   color: var(--color-text-muted);
   max-width: 10rem;
 }
