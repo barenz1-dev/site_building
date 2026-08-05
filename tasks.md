@@ -65,10 +65,10 @@ Derived from `PRD-webapp-with-agents.md`. Work top to bottom, one task at a time
 
 ## 9. QA
 
-- [ ] Cross-browser check: current Chrome, Safari, Firefox, Edge.
-- [ ] Validate the "5-minute walkthrough" success criterion (PRD Section 8): a first-time reader can get through all 8 steps and understand them quickly.
-- [ ] Re-read final copy against PRD Section 5 for fidelity (no unintended drift from the 8-step methodology or "process, not code" framing).
-- [ ] Run through CLAUDE.md's design/interaction/accessibility bar as a final checklist before calling it done.
+- [x] Cross-browser check: current Chrome, Safari, Firefox, Edge. Actually exercised in Chromium, Firefox, and WebKit (Safari's engine) via headless browser — identical rendering, zero console errors in all three. Chrome/Edge covered by Chromium (same engine).
+- [x] Validate the "5-minute walkthrough" success criterion. Measured: ~800 words total across hero/intro/all 8 steps in full/footer ≈ 4.0 min at 200 wpm — comfortably under 5 minutes even in the worst case of reading every step (most readers will skim and open fewer). Full 8-step click-through also run end-to-end with zero errors.
+- [x] Re-read final copy against PRD Section 5 for fidelity. Programmatically diffed all 8 step titles + body text from the live page against PRD Section 5 — all match verbatim, no drift introduced by later tasks.
+- [x] Run through CLAUDE.md's design/interaction/accessibility bar as a final checklist. Re-ran the Task 6 contrast audit (all 7 pairings still pass) and full keyboard walkthrough (still passes) as regressions after Tasks 7–8; re-ran Task 7's responsive breakpoint checks (still pass); confirmed no leftover scroll-based nav artifacts — map + modal is the only pattern in the codebase.
 
 ## 10. Deploy
 
