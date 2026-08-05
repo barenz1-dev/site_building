@@ -87,7 +87,7 @@ Further into app development, you will need to set API keys and environment vari
 Finalized supporting copy that frames the 8 steps (hero, intro, closing line). No outbound CTA link — this page is educational-only (see Section 9).
 
 **Page title / hero line (H1):**
-> How to Build a Webapp With Agents
+> How to Build a Web App With Agents
 
 **One-sentence intro:**
 > This is a walkthrough of the *process* — not the code — for turning an idea into a real website with an AI agent doing the building alongside you.
