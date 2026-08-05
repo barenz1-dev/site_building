@@ -39,10 +39,10 @@ Derived from `PRD-webapp-with-agents.md`. Work top to bottom, one task at a time
 
 ## 5. Interaction (JavaScript)
 
-- [ ] Implement progressive disclosure: click/tap (and scroll-into-view, if scroll layout) reveals full step detail; collapsed state shows only title/number.
-- [ ] If map layout: click a node → open modal with that step's detail; click backdrop or close button → dismiss; clicking inside the dialog must not close it (stop propagation).
-- [ ] Keyboard support: all interactive elements reachable via Tab; Enter/Space activates nodes/buttons; Escape closes the modal; focus moves into the modal on open and returns to the trigger node on close (focus trap while open).
-- [ ] If scroll layout: implement scroll-triggered reveal (e.g., `IntersectionObserver`) with a no-JS/reduced-motion fallback so content is never hidden if JS fails or `prefers-reduced-motion` is set.
+- [x] Implement progressive disclosure: click/tap reveals full step detail; collapsed state shows only title/number.
+- [x] If map layout: click a node → open modal with that step's detail; click backdrop or close button → dismiss; clicking inside the dialog must not close it. Verified via headless-browser test (screenshot + DOM assertions).
+- [x] Keyboard support: all interactive elements reachable via Tab; Enter/Space activates nodes/buttons; Escape closes the modal; focus moves into the modal on open and returns to the trigger node on close (focus trap while open). Native `<dialog>` handles focus-in/trap/Escape; `script.js` restores focus on `close`. Verified Escape + focus-restoration via headless-browser test.
+- [x] ~~If scroll layout...~~ N/A — map layout chosen.
 
 ## 6. Accessibility pass
 
