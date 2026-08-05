@@ -36,9 +36,11 @@ python3 -m http.server 8000
 
 ## Content fidelity
 
-The 8-step copy in PRD Section 5 is finalized — preserve it closely (light copyediting for length/flow is fine; don't change meaning, order, or the tools/artifacts it names). The steps, in order: Come up with an idea → Tools needed → Agents → Building a Prototype → Prompting your Prototype → UI Design & Creating a PRD → Building foundational documents → Iteration and Modifying.
+The 8-step copy in PRD Section 5 is finalized — preserve it closely (light copyediting for length/flow is fine; don't change meaning, order, or the tools/artifacts it names). The steps, in order: Brainstorming Ideas → Agents → System Design → Building a Prototype → Prompting your Prototype → UI Design & Creating a PRD → Context Prompting and Skills → Iteration and Feedback.
 
-Note this content is explicitly framed around Claude's tools (Claude Design, Claude Projects, Claude Code's `/init`) rather than being fully agent-agnostic — that's intentional (Step 3 acknowledges other agents can follow a similar process). Don't genericize it back out.
+Note this content is explicitly framed around Claude's tools (Claude Design, Claude Projects, Claude Code's `/init`) rather than being fully agent-agnostic — that's intentional (Step 2 acknowledges other agents can follow a similar process). Don't genericize it back out.
+
+Steps 5, 6, and 7 each pair their text with reference screenshot(s) from `/assets/` (`step_5.png`, `step_6.1.png`/`step_6.2.png`, `step_7.png`), shown beside the text and click-to-enlarge via a lightbox. See PRD Section 5 for what each image shows.
 
 ## Design & interaction bar
 
