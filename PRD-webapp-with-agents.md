@@ -84,13 +84,13 @@ Further into app development, you will need to set API keys and environment vari
 
 ### Page Chrome Copy
 
-Finalized supporting copy that frames the 8 steps (hero, intro, closing line). No outbound CTA link — this page is educational-only (see Section 9).
+Finalized supporting copy that frames the 8 steps (hero, background/purpose, closing line). No outbound CTA link — this page is educational-only (see Section 9).
 
-**Page title / hero line (H1):**
+**Page title / hero line (H1), upper-left of the header:**
 > How to Build a Web App With Agents
 
-**One-sentence intro:**
-> This is a walkthrough of the *process* — not the code — for turning an idea into a real website with an AI agent doing the building alongside you.
+**Background and Purpose**, upper-right of the header, alongside the title (superseded the original one-sentence "process not code" intro line, which sat under the H1 and has been removed):
+> Background and Purpose: For an undergraduate research project, we worked with the St. Olaf Biology Department to build them a file management web application for their research containing features such as graphs, raw data, image processing, groups, and more. The majority of our research was spent learning how to ethically and properly work with agents, which took extensive time to piece together information until we discovered the best process. This site is our way to help others learn and try this out themselves.
 
 **Closing line** (pairs with Step 8, "Iteration and Modifying"):
 > There's no final step, really — just the next round of feedback. Keep planning, keep reviewing, and keep shipping small changes.
