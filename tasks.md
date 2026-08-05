@@ -11,15 +11,15 @@ Derived from `PRD-webapp-with-agents.md`. Work top to bottom, one task at a time
 
 ## 1. Project setup
 
-- [ ] Create `index.html`, `styles.css`, `script.js` at repo root; add `/assets/` for any self-hosted images/icons/fonts.
-- [ ] Wire up `<link>`/`<script>` tags between the three files; confirm the page loads via `python3 -m http.server 8000` with no console errors.
-- [ ] Add base HTML boilerplate: `<!DOCTYPE html>`, `lang` attribute, `viewport` meta, `<title>`, favicon (optional).
+- [x] Create `index.html`, `styles.css`, `script.js` at repo root; add `/assets/` for any self-hosted images/icons/fonts. (`/assets/` deferred until a real asset exists.)
+- [x] Wire up `<link>`/`<script>` tags between the three files; confirm the page loads via `python3 -m http.server 8000` with no console errors.
+- [x] Add base HTML boilerplate: `<!DOCTYPE html>`, `lang` attribute, `viewport` meta, `<title>`, favicon (optional). (Favicon deferred to Task 8.)
 
 ## 2. Content
 
 - [x] Finalize the 8-step copy (title + core message per step) from PRD Section 5, incorporating any edits from Task 0.
-- [ ] Write supporting page chrome copy: page title/hero line, a one-sentence intro framing "process, not code," and a closing line/CTA for Step 8 (Ship & Iterate).
-- [ ] If outbound tool links are in scope (Task 0), draft the link list/labels (e.g., Claude Code, Cursor, Copilot) and where they appear on the page.
+- [x] Write supporting page chrome copy: page title/hero line, a one-sentence intro framing "process, not code," and a closing line/CTA for Step 8 (now "Iteration and Modifying"). See PRD "Page Chrome Copy".
+- [x] ~~If outbound tool links are in scope (Task 0), draft the link list/labels (e.g., Claude Code, Cursor, Copilot) and where they appear on the page.~~ N/A — Task 0 resolved to educational-only, no outbound tool links.
 
 ## 3. Structure (semantic HTML)
 
