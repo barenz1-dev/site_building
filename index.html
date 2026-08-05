@@ -7,7 +7,112 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main></main>
+  <header>
+    <h1>How to Build a Webapp With Agents</h1>
+    <p>This is a walkthrough of the process — not the code — for turning an idea into a real website with an AI agent doing the building alongside you.</p>
+  </header>
+
+  <main>
+    <ol class="step-map">
+      <li class="step-item">
+        <button type="button" class="step-node" aria-label="Step 1 of 8: Come up with an idea">1</button>
+        <h2 class="step-node-title">Come up with an idea</h2>
+        <template class="step-detail">
+          <p>Think about something that might be of interest or helpful for yourself or others. When going through this process for the first time, you may want to start with something small. Some ideas may include:</p>
+          <ul>
+            <li>A to-do list tailored just for your needs and vibe</li>
+            <li>A personal website to document your work</li>
+            <li>An online planner or calendar</li>
+          </ul>
+        </template>
+      </li>
+
+      <li class="step-item">
+        <button type="button" class="step-node" aria-label="Step 2 of 8: Tools needed">2</button>
+        <h2 class="step-node-title">Tools needed</h2>
+        <template class="step-detail">
+          <p>Does this project need a database? What could a good tech stack be? Now is a good time to utilize an agent for suggestions!</p>
+        </template>
+      </li>
+
+      <li class="step-item">
+        <button type="button" class="step-node" aria-label="Step 3 of 8: Agents">3</button>
+        <h2 class="step-node-title">Agents</h2>
+        <template class="step-detail">
+          <p>Now you should decide what assistant you might want to use for building your project. We are modeling this tutorial with Claude's $20/month subscription, but this process can be followed similarly with other agents as well. Do some research and see what's a good fit for your needs.</p>
+        </template>
+      </li>
+
+      <li class="step-item">
+        <button type="button" class="step-node" aria-label="Step 4 of 8: Building a Prototype">4</button>
+        <h2 class="step-node-title">Building a Prototype</h2>
+        <template class="step-detail">
+          <p>When building a web application, it is important to first visualize all (or even just the main) screens that users will interact with. Now is a good time to ask questions such as: How many screens might I need? Who are my target users? What are some alternative designs? This can be done on paper, Google Drawings, or wherever you prefer to physically lay out your ideas.</p>
+        </template>
+      </li>
+
+      <li class="step-item">
+        <button type="button" class="step-node" aria-label="Step 5 of 8: Prompting your Prototype">5</button>
+        <h2 class="step-node-title">Prompting your Prototype</h2>
+        <template class="step-detail">
+          <p>Once you have a good idea of how you want your web app to look, you can start creating a prompt for Claude to generate a UI in Claude Design (Step 6). This will likely be the longest, most tedious prompt in the entire project.</p>
+          <p>Tips for creating a prompt:</p>
+          <ul>
+            <li>Be clear and descriptive about what you want Claude to perform.</li>
+            <li>Provide good examples for edge cases and how they will be used.</li>
+            <li>Use XML tags to decipher differences between context, tasks, instructions, examples, and data.</li>
+          </ul>
+        </template>
+      </li>
+
+      <li class="step-item">
+        <button type="button" class="step-node" aria-label="Step 6 of 8: UI Design & Creating a PRD">6</button>
+        <h2 class="step-node-title">UI Design &amp; Creating a PRD</h2>
+        <template class="step-detail">
+          <p>Now that you've written up a decent prompt, go to the claude.ai site. In the bottom left-hand corner of the screen there's a Design button — this is where your prompt will go. You can experiment with any tools provided until you get a look you like. Then, in the upper right-hand corner, download the standalone HTML file.</p>
+          <p>Now navigate to "Projects" on the Claude site and create a new project. You then need to prompt Claude to generate a PRD.md — to eventually use to create a CLAUDE.md for this project — also providing the standalone HTML file. The PRD is a Product Requirements Document that'll help outline the overall project for Claude. Be sure to download it as a markdown file.</p>
+        </template>
+      </li>
+
+      <li class="step-item">
+        <button type="button" class="step-node" aria-label="Step 7 of 8: Building foundational documents">7</button>
+        <h2 class="step-node-title">Building foundational documents</h2>
+        <template class="step-detail">
+          <p>Once you have a design, it will be crucial to have markdown files that contain information about your project:</p>
+          <ul>
+            <li><code>CLAUDE.md</code> stores information about the project's status, intended architecture, theming, explanations of different functions, and other constraints.</li>
+            <li><code>activity.md</code> stores all of the steps your agent has taken editing the codebase.</li>
+            <li><code>tasks.md</code> stores all of the implementation tasks that it has planned out.</li>
+            <li><code>plan.md</code> is where the agent's planning mode stores its output — a general outline of a step to be implemented.</li>
+            <li><code>PRD.md</code> is the product requirements document, where the issue, target users, and scope are outlined.</li>
+          </ul>
+          <p><strong>Creating the documents:</strong> First, make sure your codebase has an integrated agent and has your PRD document and your HTML design. Create <code>CLAUDE.md</code> by using <code>/init</code> in the Claude Code popup. Once <code>CLAUDE.md</code> is created, you can prompt Claude to create a <code>tasks.md</code> with all the tasks required to make the app fully functioning. With this done, you can begin prompting to plan out the next task from <code>tasks.md</code>, making sure to review it before it implements.</p>
+          <p>An example prompt: <em>"Please read CLAUDE.md, PRD.md, and tasks.md to understand the project. Then, plan out implementation for the next available task and wait for my review."</em></p>
+        </template>
+      </li>
+
+      <li class="step-item">
+        <button type="button" class="step-node" aria-label="Step 8 of 8: Iteration and Modifying">8</button>
+        <h2 class="step-node-title">Iteration and Modifying</h2>
+        <template class="step-detail">
+          <p>As you continue to plan out the next task and implement, constantly push changes and test the functionality of new code before moving on. It's important to see the design and make changes earlier rather than later. Ideation is not a one-time process, and modifying the code between tasks is helpful for creating an app that fits your specific use case.</p>
+          <p>Further into app development, you will need to set API keys and environment variables in your web service and database. Claude will likely give you instructions for doing this in <code>plan.md</code>'s verification section. If not, ask where to look for the different keys or variables, and where to set them.</p>
+        </template>
+      </li>
+    </ol>
+
+    <dialog id="step-dialog" class="step-dialog" aria-labelledby="step-dialog-title">
+      <p class="step-dialog-kicker"></p>
+      <h2 id="step-dialog-title" class="step-dialog-title"></h2>
+      <div class="step-dialog-body"></div>
+      <button type="button" class="step-dialog-close">Got it</button>
+    </dialog>
+  </main>
+
+  <footer>
+    <p>There's no final step, really — just the next round of feedback. Keep planning, keep reviewing, and keep shipping small changes.</p>
+  </footer>
+
   <script src="script.js" defer></script>
 </body>
 </html>

@@ -23,11 +23,11 @@ Derived from `PRD-webapp-with-agents.md`. Work top to bottom, one task at a time
 
 ## 3. Structure (semantic HTML)
 
-- [ ] Build semantic landmarks: `<header>`, `<main>`, one `<section>`/`<article>` per step (or per node group), `<footer>`.
-- [ ] Mark up all 8 steps with heading levels that form a logical outline (e.g., page `<h1>`, step `<h2>`s).
-- [ ] If using the map layout: markup for the path/nodes as a list of buttons (not divs) so they're natively focusable; markup for the modal/dialog (using `<dialog>` or an ARIA-compliant custom dialog).
-- [ ] If using the scroll layout: markup each step as its own section with an anchor id for potential in-page nav.
-- [ ] Add a lightweight in-page nav or progress indicator (e.g., "Step 3 of 8") appropriate to the chosen layout.
+- [x] Build semantic landmarks: `<header>`, `<main>`, one `<section>`/`<article>` per step (or per node group), `<footer>`. Used `<li class="step-item">` as the per-node group.
+- [x] Mark up all 8 steps with heading levels that form a logical outline (e.g., page `<h1>`, step `<h2>`s). Each step's title is a static `<h2>` beside its node button.
+- [x] If using the map layout: markup for the path/nodes as a list of buttons (not divs) so they're natively focusable; markup for the modal/dialog (using `<dialog>` or an ARIA-compliant custom dialog). Built one shared native `<dialog>`, populated per-step by JS in Task 5.
+- [x] ~~If using the scroll layout...~~ N/A — map layout chosen.
+- [x] Add a lightweight in-page nav or progress indicator (e.g., "Step 3 of 8"). Each node button has `aria-label="Step N of 8: <title>"`; dialog also has a "Step N of 8" kicker (populated by Task 5).
 
 ## 4. Visual design system (CSS)
 
