@@ -1,0 +1,77 @@
+# Tasks: "Build Your Website With an Agent" — Interactive Guide
+
+Derived from `PRD-webapp-with-agents.md`. Work top to bottom, one task at a time, in small reviewable increments (per the PRD's own Step 6 / CLAUDE.md working style). Check items off as they land.
+
+## 0. Open decisions (resolve before/while building — PRD Section 9)
+
+- [x] **Layout pattern:** scrolling article (each step = a section) vs. clickable node "map" (like the existing prototype). Want clickable node "map"
+- [x] **Outbound links:** does the page stay purely educational, or link out to real agent tools (Claude Code, Cursor, etc.) for the reader to try next? Educational
+- [x] **Branding/constraints:** any school/course credit requirements, or a need for this to be embeddable in a report? No school/course credit requirements
+- [x] **Copy sign-off:** confirm the Section 5 step copy is final, or gather edits before building the content into markup. Finalized — see PRD Section 5.
+
+## 1. Project setup
+
+- [ ] Create `index.html`, `styles.css`, `script.js` at repo root; add `/assets/` for any self-hosted images/icons/fonts.
+- [ ] Wire up `<link>`/`<script>` tags between the three files; confirm the page loads via `python3 -m http.server 8000` with no console errors.
+- [ ] Add base HTML boilerplate: `<!DOCTYPE html>`, `lang` attribute, `viewport` meta, `<title>`, favicon (optional).
+
+## 2. Content
+
+- [x] Finalize the 8-step copy (title + core message per step) from PRD Section 5, incorporating any edits from Task 0.
+- [ ] Write supporting page chrome copy: page title/hero line, a one-sentence intro framing "process, not code," and a closing line/CTA for Step 8 (Ship & Iterate).
+- [ ] If outbound tool links are in scope (Task 0), draft the link list/labels (e.g., Claude Code, Cursor, Copilot) and where they appear on the page.
+
+## 3. Structure (semantic HTML)
+
+- [ ] Build semantic landmarks: `<header>`, `<main>`, one `<section>`/`<article>` per step (or per node group), `<footer>`.
+- [ ] Mark up all 8 steps with heading levels that form a logical outline (e.g., page `<h1>`, step `<h2>`s).
+- [ ] If using the map layout: markup for the path/nodes as a list of buttons (not divs) so they're natively focusable; markup for the modal/dialog (using `<dialog>` or an ARIA-compliant custom dialog).
+- [ ] If using the scroll layout: markup each step as its own section with an anchor id for potential in-page nav.
+- [ ] Add a lightweight in-page nav or progress indicator (e.g., "Step 3 of 8") appropriate to the chosen layout.
+
+## 4. Visual design system (CSS)
+
+- [ ] Define design tokens: color palette (background, surface, text, one accent), one heading font + one body font, spacing scale, radius/shadow values.
+- [ ] Style global elements: typography scale (h1–h4, body, small/meta text), links, buttons.
+- [ ] Style the step nodes/sections per chosen layout (Task 0): node circles + connecting path for map layout, or section rhythm/dividers for scroll layout.
+- [ ] Style the modal/dialog (if map layout): backdrop, panel, title, body text, close action.
+- [ ] Pass a self-check against "distinct and intentional, not default Bootstrap look" (PRD Section 6) — defined palette, no default browser form/button chrome left unstyled.
+
+## 5. Interaction (JavaScript)
+
+- [ ] Implement progressive disclosure: click/tap (and scroll-into-view, if scroll layout) reveals full step detail; collapsed state shows only title/number.
+- [ ] If map layout: click a node → open modal with that step's detail; click backdrop or close button → dismiss; clicking inside the dialog must not close it (stop propagation).
+- [ ] Keyboard support: all interactive elements reachable via Tab; Enter/Space activates nodes/buttons; Escape closes the modal; focus moves into the modal on open and returns to the trigger node on close (focus trap while open).
+- [ ] If scroll layout: implement scroll-triggered reveal (e.g., `IntersectionObserver`) with a no-JS/reduced-motion fallback so content is never hidden if JS fails or `prefers-reduced-motion` is set.
+
+## 6. Accessibility pass
+
+- [ ] Verify color contrast for text, accent, and interactive states meets WCAG AA.
+- [ ] Add ARIA roles/attributes as needed (`role="dialog"`, `aria-modal`, `aria-labelledby` on the modal; `aria-current` or similar for active step if applicable).
+- [ ] Confirm all interactive elements have visible focus states (`:focus-visible`) and accessible names.
+- [ ] Test full keyboard-only walkthrough of all 8 steps.
+
+## 7. Responsive layout
+
+- [ ] Define mobile breakpoint(s); verify layout at common widths (~360px, ~768px, ~1024px+).
+- [ ] If map layout uses absolute-positioned nodes: build the simpler stacked/linear fallback for narrow screens (PRD Section 6).
+- [ ] Verify touch targets (nodes/buttons) are large enough on mobile and that modals/dialogs fit small viewports without clipping.
+
+## 8. Performance & polish
+
+- [ ] Confirm no external framework/build dependency crept in; page opens as static files with no bundler.
+- [ ] Keep JS dependency-free and lightweight; check total page weight is reasonable for a single static page (self-hosted fonts/icons optimized if used).
+- [ ] Add a favicon and (optional) social preview meta tags (`og:title`, `og:description`) if the page will be shared as a link.
+
+## 9. QA
+
+- [ ] Cross-browser check: current Chrome, Safari, Firefox, Edge.
+- [ ] Validate the "5-minute walkthrough" success criterion (PRD Section 8): a first-time reader can get through all 8 steps and understand them quickly.
+- [ ] Re-read final copy against PRD Section 5 for fidelity (no unintended drift from the 8-step methodology or "process, not code" framing).
+- [ ] Run through CLAUDE.md's design/interaction/accessibility bar as a final checklist before calling it done.
+
+## 10. Deploy
+
+- [ ] Choose static host (GitHub Pages, Netlify, or Vercel static per PRD Section 7).
+- [ ] Deploy and smoke-test the live URL on both desktop and mobile.
+- [ ] Add the live link to the repo (e.g., in a README) if useful for sharing.
