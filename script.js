@@ -18,6 +18,9 @@ stepItems.forEach((item, index) => {
     title.textContent = heading.textContent;
     body.replaceChildren(detail.content.cloneNode(true));
     dialog.showModal();
+    // showModal() auto-focuses the close button, which drags the dialog's
+    // scroll position along with it on long steps — force back to the top.
+    dialog.scrollTop = 0;
   });
 });
 
