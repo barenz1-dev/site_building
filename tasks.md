@@ -53,9 +53,9 @@ Derived from `PRD-webapp-with-agents.md`. Work top to bottom, one task at a time
 
 ## 7. Responsive layout
 
-- [ ] Define mobile breakpoint(s); verify layout at common widths (~360px, ~768px, ~1024px+).
-- [ ] If map layout uses absolute-positioned nodes: build the simpler stacked/linear fallback for narrow screens (PRD Section 6).
-- [ ] Verify touch targets (nodes/buttons) are large enough on mobile and that modals/dialogs fit small viewports without clipping.
+- [x] Define mobile breakpoint(s); verify layout at common widths (~360px, ~768px, ~1024px+). Two tiers: ≤900px → 2-column grid, ≤600px → single-column stack. Verified via headless-browser screenshots at 1024/768/360.
+- [x] Build the simpler stacked/linear fallback for narrow screens (PRD Section 6). Single-column stack at ≤600px, connector line hidden (not worth redrawing vertically).
+- [x] Verify touch targets and that modals/dialogs fit small viewports without clipping. Nodes are 64×64px (well above the ~44px minimum). Found and fixed two real dialog bugs: no `max-height`/scroll (long steps could overflow the viewport) and the dialog opening pre-scrolled past the top (native focus-on-open dragged scroll position down) — both fixed in `styles.css`/`script.js` and verified with Step 7 (the longest step) on a 360×640 viewport.
 
 ## 8. Performance & polish
 

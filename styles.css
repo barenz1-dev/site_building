@@ -117,13 +117,43 @@ main {
   text-align: center;
 }
 
-.step-item:not(:nth-child(4n))::before {
+.step-item::before {
   content: '';
   position: absolute;
   top: 32px;
   left: calc(50% + 32px);
   width: calc(100% - 64px);
   border-top: 2px dashed var(--color-divider);
+}
+
+.step-item:nth-child(4n)::before {
+  display: none;
+}
+
+/* Tablet: 2-column grid — connector only bridges each side-by-side pair. */
+@media (max-width: 900px) {
+  .step-map {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .step-item:nth-child(4n)::before {
+    display: block;
+  }
+
+  .step-item:nth-child(2n)::before {
+    display: none;
+  }
+}
+
+/* Mobile: single-column stack — no horizontal connector to redraw as vertical. */
+@media (max-width: 600px) {
+  .step-map {
+    grid-template-columns: 1fr;
+  }
+
+  .step-item::before {
+    display: none;
+  }
 }
 
 .step-node {
@@ -160,6 +190,8 @@ main {
 /* — dialog — */
 .step-dialog {
   width: min(32rem, calc(100vw - var(--space-6)));
+  max-height: min(85vh, 640px);
+  overflow-y: auto;
   padding: var(--space-6);
   border: none;
   border-radius: var(--radius-lg);
