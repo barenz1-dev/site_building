@@ -47,6 +47,8 @@ Think about something that might be of interest or helpful for yourself or other
 - A personal website to document your work
 - An online planner or calendar
 
+It's good to start curating your social media algorithms to be a place of inspiration. Following companies, people, and even aesthetics that you like is a great way to get ideas.
+
 **2. Agents**
 Now you should decide what assistant you might want to use for building your project. We are modeling this tutorial with Claude's $20/month subscription, but this process can be followed similarly with other agents as well. Do some research and see what's a good fit for your needs.
 
@@ -54,7 +56,7 @@ Now you should decide what assistant you might want to use for building your pro
 Does this project need a database? What could a good tech stack be? Now is a good time to utilize an agent for suggestions!
 
 **4. Building a Prototype**
-When building a web application, it is important to first visualize all (or even just the main) screens that users will interact with. Now is a good time to ask questions such as: How many screens might I need? Who are my target users? What are some alternative designs? This can be done on paper, Google Drawings, or wherever you prefer to physically lay out your ideas.
+When building a web application, it is important to first layout a MVP (Minimum Viable Product), which represents the most basic version of your application that can be built and tested. It can be both overwhelming and exciting to imagine all of the possibilities. Starting with an MVP allows you to test your ideas and make changes to your design if needed without investing too much time. We have images of our MVP and added designs from Cell Archive as an example. Now is also good time to ask questions such as: How many screens might I need? Who are my target users? What are some alternative designs? This can be done on paper, Google Drawings, or wherever you prefer to physically lay out your ideas.
 
 **5. Prompting your Prototype**
 Once you have a good idea of how you want your web app to look, you can start creating a prompt for Claude to generate a UI in Claude Design (Step 6). This will likely be the longest, most tedious prompt in the entire project.
@@ -99,7 +101,7 @@ Finalized supporting copy that frames the 8 steps (hero, background/purpose, clo
 > Background and Purpose: For an undergraduate research project, we worked with the St. Olaf Biology Department to build them a file management web application for their research containing features such as graphs, raw data, image processing, groups, and more. The majority of our research was spent learning how to ethically and properly work with agents, which took extensive time to piece together information until we discovered the best process. This site is our way to help others learn and try this out themselves.
 
 **Closing line** (pairs with Step 8, "Iteration and Feedback"):
-> There's no final step, really — just the next round of feedback. Keep planning, keep reviewing, and keep shipping small changes.
+> Continue to build on your project by adding new features, upgrading UI designs, and challenging yourself with new skills.
 
 ---
 
