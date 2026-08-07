@@ -34,3 +34,4 @@ Deployed via GitHub Actions (`.github/workflows/deploy.yml`) to GitHub Pages on 
 - [`PRD-webapp-with-agents.md`](PRD-webapp-with-agents.md) — product requirements and finalized copy.
 - [`CLAUDE.md`](CLAUDE.md) — architecture and constraints for anyone (human or agent) working on this codebase.
 - [`tasks.md`](tasks.md) — the implementation task list this project was built from, in order.
+# web_how_to
