@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="layout">
   <header>
     <div class="hero-title">
       <h1>How to Build a Web App With Agents</h1>
@@ -41,6 +42,19 @@
             <li>An online planner or calendar</li>
           </ul>
           <p>It's good to start curating your social media algorithms to be a place of inspiration. Following companies, people, and even aesthetics that you like is a great way to get ideas.</p>
+          <div class="step-dialog-resources">
+            <h3 class="step-dialog-resources-title">Further reading</h3>
+            <ul>
+              <li>
+                <a href="https://www.sourish.dev/blog/industry/personal-projects" target="_blank" rel="noopener noreferrer">Sourish Shares</a>
+                <p>Provides many beginner, intermediate, and advanced project ideas for a resume including different topics to consider including.</p>
+              </li>
+              <li>
+                <a href="https://learncodethehardway.com/blog/32-very-deep-not-boring-beginner-projects/" target="_blank" rel="noopener noreferrer">Learn Code The Hard Way</a>
+                <p>More project ideas with difficulty level, descriptions, and examples</p>
+              </li>
+            </ul>
+          </div>
         </template>
       </li>
 
@@ -49,6 +63,19 @@
         <h2 class="step-node-title">Agents</h2>
         <template class="step-detail">
           <p>Now you should decide what assistant you might want to use for building your project. We are modeling this tutorial with Claude's $20/month subscription, but this process can be followed similarly with other agents as well. Do some research and see what's a good fit for your needs.</p>
+          <div class="step-dialog-resources">
+            <h3 class="step-dialog-resources-title">Further reading</h3>
+            <ul>
+              <li>
+                <a href="https://guides.library.unt.edu/artificial-intelligence/tools" target="_blank" rel="noopener noreferrer">University of North Texas</a>
+                <p>Provides a chart of different AI Assistants, comparing their strengths, weaknesses, prices, and more.</p>
+              </li>
+              <li>
+                <a href="https://vibe.us/blog/what-is-an-ai-assistant/?srsltid=AfmBOoqP23W8VW-wIoagkdKpLdUm693B0T0TjRaosS9Plmej__-y13KC" target="_blank" rel="noopener noreferrer">Vibe</a>
+                <p>Breaks down different uses for AI Assistants, capabilities, limitations, and more examples of assistants.</p>
+              </li>
+            </ul>
+          </div>
         </template>
       </li>
 
@@ -56,7 +83,40 @@
         <button type="button" class="step-node" aria-label="Step 3 of 8: System Design">3</button>
         <h2 class="step-node-title">System Design</h2>
         <template class="step-detail">
-          <p>Does this project need a database? What could a good tech stack be? Now is a good time to utilize an agent for suggestions!</p>
+          <div class="step-dialog-media">
+            <div class="step-dialog-text">
+              <p>Does this project need a database? What could a good tech stack be? Now is a good time to utilize an agent for suggestions!</p>
+              <p>Some common, beginner-friendly tech stacks for full stack websites and web apps:</p>
+              <ul>
+                <li><strong>HTML/CSS/JavaScript + Python (Flask/Django) + PostgreSQL</strong> — a straightforward stack with a huge amount of learning resources.</li>
+                <li><strong>React + Node.js/Express + MongoDB</strong> — the "MERN" stack, popular for JavaScript-only projects.</li>
+                <li><strong>HTML/CSS/JavaScript + Supabase</strong> — Supabase handles the database, authentication, and backend APIs for you, so you can focus on the frontend.</li>
+                <li><strong>Next.js + Firebase</strong> — a good option if you want frontend and backend logic in the same framework, with Firebase handling data and hosting.</li>
+              </ul>
+              <p>For our Cell Archive project, we used HTML, CSS and JavaScript for frontend. Then a Python backend. We stored our code in GitHub, found Supabase's free account to store data. To put everything together we used Render's free web service which provided API's to act as our sever.</p>
+              <div class="step-dialog-resources">
+                <h3 class="step-dialog-resources-title">Further reading</h3>
+                <ul>
+                  <li>
+                    <a href="https://www.youtube.com/watch?v=R5BwFCyV9Mk" target="_blank" rel="noopener noreferrer">Train To Code</a>
+                    <p>This video defines a tech stack, compatibility, performance, cost, scalability, and more.</p>
+                  </li>
+                  <li>
+                    <a href="https://www.mindstudio.ai/blog/what-is-a-full-stack-app" target="_blank" rel="noopener noreferrer">MindStudio</a>
+                    <p>Explains the frontend, backend, and database and the purpose of having each.</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="step-dialog-images">
+              <button type="button" class="step-dialog-image-btn" aria-label="Enlarge image">
+                <img src="assets/step_3.1.png" alt="System design notes outlining the tech stack and architecture options for the project." loading="lazy">
+              </button>
+              <button type="button" class="step-dialog-image-btn" aria-label="Enlarge image">
+                <img src="assets/step_3.2.jpg" alt="Additional system design notes exploring database and architecture choices for the project." loading="lazy">
+              </button>
+            </div>
+          </div>
         </template>
       </li>
 
@@ -64,7 +124,28 @@
         <button type="button" class="step-node" aria-label="Step 4 of 8: Building a Prototype">4</button>
         <h2 class="step-node-title">Building a Prototype</h2>
         <template class="step-detail">
-          <p>When building a web application, it is important to first layout a MVP (Minimum Viable Product), which represents the most basic version of your application that can be built and tested. It can be both overwhelming and exciting to imagine all of the possibilities. Starting with an MVP allows you to test your ideas and make changes to your design if needed without investing too much time. We have images of our MVP and added designs from Cell Archive as an example. Now is also good time to ask questions such as: How many screens might I need? Who are my target users? What are some alternative designs? This can be done on paper, Google Drawings, or wherever you prefer to physically lay out your ideas.</p>
+          <div class="step-dialog-media">
+            <div class="step-dialog-text">
+              <p>When building a web application, it is important to first layout a MVP (Minimum Viable Product), which represents the most basic version of your application that can be built and tested. It can be both overwhelming and exciting to imagine all of the possibilities. Starting with an MVP allows you to test your ideas and make changes to your design if needed without investing too much time. We have images of our MVP and added designs from Cell Archive as an example. Now is also good time to ask questions such as: How many screens might I need? Who are my target users? What are some alternative designs? This can be done on paper, Google Drawings, or wherever you prefer to physically lay out your ideas.</p>
+              <div class="step-dialog-resources">
+                <h3 class="step-dialog-resources-title">Further reading</h3>
+                <ul>
+                  <li>
+                    <a href="https://www.awwwards.com/websites/ui-design/#google_vignette" target="_blank" rel="noopener noreferrer">W.</a>
+                    <p>Provides design ideas, different fonts, and sites created by other users</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="step-dialog-images">
+              <button type="button" class="step-dialog-image-btn" aria-label="Enlarge image">
+                <img src="assets/step_4.1.png" alt="Hand-drawn MVP sketch laying out the basic screens and features for the Cell Archive project." loading="lazy">
+              </button>
+              <button type="button" class="step-dialog-image-btn" aria-label="Enlarge image">
+                <img src="assets/step_4.2.png" alt="Additional MVP design sketch for the Cell Archive project, showing alternative layout ideas." loading="lazy">
+              </button>
+            </div>
+          </div>
         </template>
       </li>
 
@@ -81,6 +162,15 @@
                 <li>Provide good examples for edge cases and how they will be used.</li>
                 <li>Use XML tags to decipher differences between context, tasks, instructions, examples, and data.</li>
               </ul>
+              <div class="step-dialog-resources">
+                <h3 class="step-dialog-resources-title">Further reading</h3>
+                <ul>
+                  <li>
+                    <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener noreferrer">Claude Prompting Best Practices</a>
+                    <p>Gives insight to how you should best prompt claude with clarity and structure.</p>
+                  </li>
+                </ul>
+              </div>
             </div>
             <div class="step-dialog-images">
               <button type="button" class="step-dialog-image-btn" aria-label="Enlarge image">
@@ -99,6 +189,15 @@
             <div class="step-dialog-text">
               <p>Now that you've written up a decent prompt, go to the claude.ai site. In the bottom left-hand corner of the screen there's a Design button — this is where your prompt will go. You can experiment with any tools provided until you get a look you like. Then, in the upper right-hand corner, download the standalone HTML file.</p>
               <p>Now navigate to "Projects" on the Claude site and create a new project. You then need to prompt Claude to generate a PRD.md — to eventually use to create a CLAUDE.md for this project — also providing the standalone HTML file. The PRD is a Product Requirements Document that'll help outline the overall project for Claude. Be sure to download it as a markdown file.</p>
+              <div class="step-dialog-resources">
+                <h3 class="step-dialog-resources-title">Further reading</h3>
+                <ul>
+                  <li>
+                    <a href="https://medium.com/design-bootcamp/understanding-the-basics-of-ui-ux-design-a-beginners-guide-11752310317a" target="_blank" rel="noopener noreferrer">Medium UI basics</a>
+                    <p>Principles of UI/UX design</p>
+                  </li>
+                </ul>
+              </div>
             </div>
             <div class="step-dialog-images">
               <button type="button" class="step-dialog-image-btn" aria-label="Enlarge image">
@@ -119,6 +218,7 @@
           <div class="step-dialog-media">
             <div class="step-dialog-text">
               <p>Once you have a design, it will be crucial to have markdown files that contain information about your project:</p>
+              <p>Note that these are just the documents we used, feel free to explore how you can document your own project in other ways.</p>
               <ul>
                 <li><code>CLAUDE.md</code> stores information about the project's status, intended architecture, theming, explanations of different functions, and other constraints.</li>
                 <li><code>activity.md</code> stores all of the steps your agent has taken editing the codebase.</li>
@@ -144,6 +244,15 @@
         <template class="step-detail">
           <p>As you continue to plan out the next task and implement, constantly push changes and test the functionality of new code before moving on. It's important to see the design and make changes earlier rather than later. Ideation is not a one-time process, and modifying the code between tasks is helpful for creating an app that fits your specific use case.</p>
           <p>Further into app development, you will need to set API keys and environment variables in your web service and database. Claude will likely give you instructions for doing this in <code>plan.md</code>'s verification section. If not, ask where to look for the different keys or variables, and where to set them.</p>
+          <div class="step-dialog-resources">
+            <h3 class="step-dialog-resources-title">Further reading</h3>
+            <ul>
+              <li>
+                <a href="https://www.geeksforgeeks.org/software-engineering/design-iteration/" target="_blank" rel="noopener noreferrer">GeeksforGeeks</a>
+                <p>Software Design Iteration</p>
+              </li>
+            </ul>
+          </div>
         </template>
       </li>
     </ol>
@@ -160,6 +269,7 @@
       <button type="button" class="step-dialog-close">Close</button>
     </dialog>
   </main>
+  </div>
 
   <footer>
     <p>Continue to build on your project by adding new features, upgrading UI designs, and challenging yourself with new skills.</p>

@@ -73,29 +73,38 @@ button {
   cursor: pointer;
 }
 
+/* — layout — */
+.layout {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 0 var(--space-5) var(--space-8);
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* — header — */
 header {
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: var(--space-8) var(--space-5) var(--space-7);
+  padding: var(--space-8) 0 0;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-8);
+  flex-direction: column;
+  gap: var(--space-6);
   text-align: left;
 }
 
-.hero-title {
-  flex: 1 1 20rem;
-}
-
 .hero-title h1 {
-  font-size: clamp(2rem, 4vw + 1rem, 3rem);
+  font-size: clamp(2rem, 3vw + 1rem, 2.75rem);
   margin: 0;
 }
 
 .hero-context {
-  flex: 1 1 18rem;
   max-width: 26rem;
 }
 
@@ -114,34 +123,20 @@ header {
   margin: 0;
 }
 
-@media (max-width: 900px) {
-  header {
-    flex-direction: column;
-    gap: var(--space-6);
-    text-align: left;
-  }
-
-  .hero-title,
-  .hero-context {
-    flex: none;
-    max-width: none;
-  }
-}
-
 /* — step map — */
 main {
-  max-width: 60rem;
-  margin: 0 auto;
-  padding: 0 var(--space-5) var(--space-8);
+  padding: var(--space-8) 0;
 }
 
 .step-map {
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-7) var(--space-4);
+  max-width: 26rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 70px;
 }
 
 .step-item {
@@ -151,44 +146,63 @@ main {
   align-items: center;
   gap: var(--space-3);
   text-align: center;
+  transform: translateX(var(--stagger, 0px));
 }
+
+/* Nodes alternate left/right down the page so the path reads as a winding,
+   S-shaped sidewalk rather than a straight vertical line; each connector is
+   a hand-tuned curve whose endpoints match the swing to the next node. */
+.step-item:nth-child(odd)  { --stagger: -48px; }
+.step-item:nth-child(even) { --stagger: 48px; }
 
 .step-item::before {
   content: '';
   position: absolute;
-  top: 32px;
-  left: calc(50% + 32px);
-  width: calc(100% - 64px);
-  border-top: 2px dashed var(--color-divider);
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 70px;
+  background-repeat: no-repeat;
+  background-position: center top;
+  pointer-events: none;
 }
 
-.step-item:nth-child(4n)::before {
+/* swings right toward the next node */
+.step-item:nth-child(odd)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='70' viewBox='0 0 260 70'%3E%3Cpath d='M130,0 C130,30 226,40 226,70' stroke='rgba(233,233,237,0.35)' stroke-width='2' fill='none' stroke-linecap='round' stroke-dasharray='5 6'/%3E%3C/svg%3E");
+}
+
+/* swings left toward the next node */
+.step-item:nth-child(even)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='70' viewBox='0 0 260 70'%3E%3Cpath d='M130,0 C130,30 34,40 34,70' stroke='rgba(233,233,237,0.35)' stroke-width='2' fill='none' stroke-linecap='round' stroke-dasharray='5 6'/%3E%3C/svg%3E");
+}
+
+.step-item:last-child::before {
   display: none;
 }
 
-/* Tablet: 2-column grid — connector only bridges each side-by-side pair. */
-@media (max-width: 900px) {
+/* Narrow phones: shrink the swing and the row gap so the S-curve stays
+   comfortably inside the viewport instead of crowding its edges. */
+@media (max-width: 480px) {
   .step-map {
-    grid-template-columns: repeat(2, 1fr);
+    row-gap: 55px;
   }
 
-  .step-item:nth-child(4n)::before {
-    display: block;
-  }
-
-  .step-item:nth-child(2n)::before {
-    display: none;
-  }
-}
-
-/* Mobile: single-column stack — no horizontal connector to redraw as vertical. */
-@media (max-width: 600px) {
-  .step-map {
-    grid-template-columns: 1fr;
-  }
+  .step-item:nth-child(odd)  { --stagger: -26px; }
+  .step-item:nth-child(even) { --stagger: 26px; }
 
   .step-item::before {
-    display: none;
+    width: 150px;
+    height: 55px;
+  }
+
+  .step-item:nth-child(odd)::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='55' viewBox='0 0 150 55'%3E%3Cpath d='M75,0 C75,23 127,32 127,55' stroke='rgba(233,233,237,0.35)' stroke-width='2' fill='none' stroke-linecap='round' stroke-dasharray='5 6'/%3E%3C/svg%3E");
+  }
+
+  .step-item:nth-child(even)::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='55' viewBox='0 0 150 55'%3E%3Cpath d='M75,0 C75,23 23,32 23,55' stroke='rgba(233,233,237,0.35)' stroke-width='2' fill='none' stroke-linecap='round' stroke-dasharray='5 6'/%3E%3C/svg%3E");
   }
 }
 
@@ -280,6 +294,50 @@ main {
 }
 
 .step-dialog-body em {
+  color: var(--color-text-muted);
+}
+
+.step-dialog-resources {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-divider);
+  text-align: right;
+}
+
+.step-dialog-resources-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.step-dialog-resources ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.step-dialog-resources li + li {
+  padding-top: var(--space-2);
+}
+
+.step-dialog-resources a {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.step-dialog-resources a:hover,
+.step-dialog-resources a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+.step-dialog-resources p {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
   color: var(--color-text-muted);
 }
 
