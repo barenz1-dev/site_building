@@ -35,3 +35,4 @@ Deployed via GitHub Actions (`.github/workflows/deploy.yml`) to GitHub Pages on 
 - [`CLAUDE.md`](CLAUDE.md) — architecture and constraints for anyone (human or agent) working on this codebase.
 - [`tasks.md`](tasks.md) — the implementation task list this project was built from, in order.
 # web_how_to
+# site_building
