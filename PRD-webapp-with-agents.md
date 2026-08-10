@@ -50,10 +50,10 @@ Think about something that might be of interest or helpful for yourself or other
 It's good to start curating your social media algorithms to be a place of inspiration. Following companies, people, and even aesthetics that you like is a great way to get ideas.
 
 **2. Agents**
-Now you should decide what assistant you might want to use for building your project. We are modeling this tutorial with Claude's $20/month subscription, but this process can be followed similarly with other agents as well. Do some research and see what's a good fit for your needs.
+Now you should decide what assistant you might want to use for building your project. We are modeling this tutorial with Claude's $20/month subscription, but this process can be followed similarly with other agents as well. Claude's $20/month subscription helped us build roughly 2 websites a month working 4 days a week. Larger scale projects, such as a video game, may take a couple months to create. Think about how long your project may take when deciding on an assistant if you plan to purchase any subscriptions. Do some research and see what's a good fit for your needs.
 
 **3. System Design**
-Does this project need a database? What could a good tech stack be? Now is a good time to utilize an agent for suggestions!
+Does this project need a database? Will it just be a static site that always acts the same, or does it need some backend processing? What could a good tech stack be? Now is a good time to utilize an agent for suggestions!
 
 **4. Building a Prototype**
 When building a web application, it is important to first layout a MVP (Minimum Viable Product), which represents the most basic version of your application that can be built and tested. It can be both overwhelming and exciting to imagine all of the possibilities. Starting with an MVP allows you to test your ideas and make changes to your design if needed without investing too much time. We have images of our MVP and added designs from Cell Archive as an example. Now is also good time to ask questions such as: How many screens might I need? Who are my target users? What are some alternative designs? This can be done on paper, Google Drawings, or wherever you prefer to physically lay out your ideas.
@@ -75,7 +75,7 @@ Now navigate to "Projects" on the Claude site and create a new project. You then
 
 **7. Context Prompting and Skills**
 Once you have a design, it will be crucial to have markdown files that contain information about your project:
-- `CLAUDE.md` stores information about the project's status, intended architecture, theming, explanations of different functions, and other constraints.
+- `CLAUDE.md` stores information about the project's status, intended architecture, theming, explanations of different functions, and other constraints. (this is AGENTS.md for other agents than Claude)
 - `activity.md` stores all of the steps your agent has taken editing the codebase.
 - `tasks.md` stores all of the implementation tasks that it has planned out.
 - `plan.md` is where the agent's planning mode stores its output — a general outline of a step to be implemented.
@@ -87,7 +87,7 @@ An example prompt: *"Please read CLAUDE.md, PRD.md, and tasks.md to understand t
 *Reference image (`assets/step_7.png`), shown beside the text:* VS Code showing the project's `CLAUDE.md`, `PRD`, and `tasks.md` files, with Claude Code's `/init` running in the integrated terminal.
 
 **8. Iteration and Feedback**
-As you continue to plan out the next task and implement, constantly push changes and test the functionality of new code before moving on. It's important to see the design and make changes earlier rather than later. Ideation is not a one-time process, and modifying the code between tasks is helpful for creating an app that fits your specific use case.
+After reviewing the plan, tell the agent to start implementation and repeat this process to build your project. As you continue to plan out the next task and implement, constantly push changes and test the functionality of new code before moving on. It's important to see the design and make changes earlier rather than later. Ideation is not a one-time process, and modifying the code between tasks is helpful for creating an app that fits your specific use case.
 Further into app development, you will need to set API keys and environment variables in your web service and database. Claude will likely give you instructions for doing this in `plan.md`'s verification section. If not, ask where to look for the different keys or variables, and where to set them.
 
 ### Page Chrome Copy
@@ -98,7 +98,7 @@ Finalized supporting copy that frames the 8 steps (hero, background/purpose, clo
 > How to Build a Web App With Agents
 
 **Background and Purpose**, upper-right of the header, alongside the title (superseded the original one-sentence "process not code" intro line, which sat under the H1 and has been removed):
-> Background and Purpose: For an undergraduate research project, we worked with the St. Olaf Biology Department to build them a file management web application for their research containing features such as graphs, raw data, image processing, groups, and more. The majority of our research was spent learning how to ethically and properly work with agents, which took extensive time to piece together information until we discovered the best process. This site is our way to help others learn and try this out themselves.
+> Background and Purpose: For an undergraduate research project, we worked with the St. Olaf Biology Department to build them Cell Archive, a file management web application for their research containing features such as graphs, raw data, image processing, groups, and more. The majority of our research was spent learning how to ethically and properly work with agents, which took extensive time to piece together information until we discovered the best process. This site is our way to help others learn and try this out themselves. "Cell Archive" links to https://evan3olds.github.io/stolipid/.
 
 **Closing line** (pairs with Step 8, "Iteration and Feedback"):
 > Continue to build on your project by adding new features, upgrading UI designs, and challenging yourself with new skills.
