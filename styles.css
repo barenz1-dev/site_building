@@ -132,11 +132,6 @@ main {
   list-style: none;
   margin: 0 auto;
   padding: 0;
-  max-width: 26rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  row-gap: 70px;
 }
 
 .step-item {
@@ -146,40 +141,54 @@ main {
   align-items: center;
   gap: var(--space-3);
   text-align: center;
-  transform: translateX(var(--stagger, 0px));
 }
 
-/* Nodes alternate left/right down the page so the path reads as a winding,
-   S-shaped sidewalk rather than a straight vertical line; each connector is
-   a hand-tuned curve whose endpoints match the swing to the next node. */
-.step-item:nth-child(odd)  { --stagger: -48px; }
-.step-item:nth-child(even) { --stagger: 48px; }
+/* Narrow viewports: a single winding column, nodes alternating left/right so
+   the path reads as a winding, S-shaped sidewalk rather than a straight line;
+   each connector is a hand-tuned curve whose endpoints match the swing to the
+   next node. Wide viewports switch to a two-column "snake" grid below. */
+@media (max-width: 699px) {
+  .step-map {
+    max-width: 26rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 70px;
+  }
 
-.step-item::before {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 260px;
-  height: 70px;
-  background-repeat: no-repeat;
-  background-position: center top;
-  pointer-events: none;
-}
+  .step-item {
+    transform: translateX(var(--stagger, 0px));
+  }
 
-/* swings right toward the next node */
-.step-item:nth-child(odd)::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='70' viewBox='0 0 260 70'%3E%3Cpath d='M130,0 C130,30 226,40 226,70' stroke='rgba(233,233,237,0.35)' stroke-width='2' fill='none' stroke-linecap='round' stroke-dasharray='5 6'/%3E%3C/svg%3E");
-}
+  .step-item:nth-child(odd)  { --stagger: -48px; }
+  .step-item:nth-child(even) { --stagger: 48px; }
 
-/* swings left toward the next node */
-.step-item:nth-child(even)::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='70' viewBox='0 0 260 70'%3E%3Cpath d='M130,0 C130,30 34,40 34,70' stroke='rgba(233,233,237,0.35)' stroke-width='2' fill='none' stroke-linecap='round' stroke-dasharray='5 6'/%3E%3C/svg%3E");
-}
+  .step-item::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    height: 70px;
+    background-repeat: no-repeat;
+    background-position: center top;
+    pointer-events: none;
+  }
 
-.step-item:last-child::before {
-  display: none;
+  /* swings right toward the next node */
+  .step-item:nth-child(odd)::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='70' viewBox='0 0 260 70'%3E%3Cpath d='M130,0 C130,30 226,40 226,70' stroke='rgba(233,233,237,0.35)' stroke-width='2' fill='none' stroke-linecap='round' stroke-dasharray='5 6'/%3E%3C/svg%3E");
+  }
+
+  /* swings left toward the next node */
+  .step-item:nth-child(even)::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='70' viewBox='0 0 260 70'%3E%3Cpath d='M130,0 C130,30 34,40 34,70' stroke='rgba(233,233,237,0.35)' stroke-width='2' fill='none' stroke-linecap='round' stroke-dasharray='5 6'/%3E%3C/svg%3E");
+  }
+
+  .step-item:last-child::before {
+    display: none;
+  }
 }
 
 /* Narrow phones: shrink the swing and the row gap so the S-curve stays
@@ -203,6 +212,51 @@ main {
 
   .step-item:nth-child(even)::before {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='55' viewBox='0 0 150 55'%3E%3Cpath d='M75,0 C75,23 23,32 23,55' stroke='rgba(233,233,237,0.35)' stroke-width='2' fill='none' stroke-linecap='round' stroke-dasharray='5 6'/%3E%3C/svg%3E");
+  }
+}
+
+/* Wide viewports: a two-column "snake" grid. Steps sit in pairs (1–2, 3–4,
+   5–6, 7–8) with each pair's right-hand node dropping down into the left
+   column below it, so the path zigzags down the page instead of winding
+   down a single lane. Node/column geometry is hand-tuned in pixels (not %)
+   so the connector lines below can be positioned deterministically. */
+@media (min-width: 700px) {
+  .step-map {
+    width: fit-content;
+    display: grid;
+    grid-template-columns: repeat(2, 160px);
+    column-gap: 56px;
+    row-gap: 88px;
+  }
+
+  .step-node {
+    position: relative;
+  }
+
+  /* left column (1, 3, 5, 7): a straight line over to its row-mate */
+  .step-item:nth-child(odd) .step-node::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: 152px;
+    height: 0;
+    border-top: 2px dashed rgba(233, 233, 237, 0.35);
+    pointer-events: none;
+  }
+
+  /* right column (2, 4, 6): curves down into the left column of the next row */
+  .step-item:nth-child(even):not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 80px;
+    width: 216px;
+    height: 88px;
+    background-repeat: no-repeat;
+    background-position: top right;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='216' height='88' viewBox='0 0 216 88'%3E%3Cpath d='M216,0 C216,44 0,44 0,88' stroke='rgba(233,233,237,0.35)' stroke-width='2' fill='none' stroke-linecap='round' stroke-dasharray='5 6'/%3E%3C/svg%3E");
+    pointer-events: none;
   }
 }
 
