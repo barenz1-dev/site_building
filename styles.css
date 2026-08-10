@@ -36,10 +36,21 @@ html, body {
 
 body {
   margin: 0;
-  background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
   line-height: 1.6;
+  /* Soft accent-colored glows plus a faint dot grid, all fixed so the
+     backdrop feels like a stable atmosphere behind the scrolling content
+     rather than a texture that scrolls with it. */
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(38rem 30rem at 10% -5%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 65%),
+    radial-gradient(34rem 28rem at 100% 12%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 65%),
+    radial-gradient(42rem 34rem at 50% 105%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 60%),
+    radial-gradient(color-mix(in srgb, var(--color-text) 7%, transparent) 1px, transparent 1px);
+  background-size: auto, auto, auto, 28px 28px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-attachment: fixed, fixed, fixed, fixed;
 }
 
 h1, h2, h3 {
@@ -510,4 +521,9 @@ footer {
 footer p {
   color: var(--color-text-muted);
   margin: 0;
+}
+
+.footer-credit {
+  margin-top: var(--space-3);
+  font-size: 0.85rem;
 }
