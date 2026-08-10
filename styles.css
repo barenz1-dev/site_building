@@ -9,8 +9,8 @@
   --color-accent-soft: color-mix(in srgb, #9184d9 16%, transparent);
   --color-divider: color-mix(in srgb, #e9e9ed 16%, transparent);
 
-  --font-heading: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-body: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --space-1: 4px;
   --space-2: 8px;
